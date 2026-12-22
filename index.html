@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RentChain | Penyewaan Barang</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">R</span><span>RentChain<small>BLOCKCHAIN RENTAL</small></span></a>
+    <div class="wallet-area">
+      <span id="networkBadge" class="badge muted">Belum terhubung</span>
+      <button id="connectBtn" class="btn btn-primary">Hubungkan MetaMask</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">DECENTRALIZED RENTAL PLATFORM</p>
+        <h1>Sewa barang dengan<br><span>transaksi transparan.</span></h1>
+        <p class="hero-copy">Daftarkan barang, lakukan penyewaan, dan verifikasi transaksi melalui Ethereum Sepolia.</p>
+        <div class="hero-actions">
+          <a href="#catalog" class="btn btn-primary">Jelajahi barang</a>
+          <a href="#add-item" class="btn btn-outline">Daftarkan barang</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">◈</div>
+        <p class="muted-light">JARINGAN</p>
+        <h2>Ethereum Sepolia</h2>
+        <p class="muted-light">Smart contract powered rental</p>
+        <div class="hero-line"></div>
+        <div class="hero-stats"><span>On-chain</span><strong>Verified</strong></div>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card"><span>Total barang</span><strong id="totalItems">—</strong><small>Terdaftar pada kontrak</small></article>
+      <article class="stat-card"><span>Total penyewaan</span><strong id="totalRentals">—</strong><small>Transaksi tercatat</small></article>
+      <article class="stat-card"><span>Status wallet</span><strong id="walletStatus">Terputus</strong><small id="walletShort">Hubungkan wallet</small></article>
+    </section>
+
+    <section class="section" id="catalog">
+      <div class="section-heading">
+        <div><p class="eyebrow">KATALOG</p><h2>Barang tersedia</h2></div>
+        <button id="refreshBtn" class="btn btn-outline">↻ Muat ulang</button>
+      </div>
+      <div id="itemsGrid" class="items-grid">
+        <div class="empty-state">Hubungkan wallet dan muat data kontrak untuk melihat barang.</div>
+      </div>
+    </section>
+
+    <section class="section two-columns">
+      <article class="panel" id="add-item">
+        <div class="section-heading compact"><div><p class="eyebrow">UNTUK PEMILIK</p><h2>Daftarkan barang</h2></div><span class="panel-icon">＋</span></div>
+        <form id="addItemForm">
+          <label>Nama barang<input id="itemName" required maxlength="80" placeholder="Contoh: Kamera Canon"></label>
+          <label>Deskripsi<textarea id="itemDescription" required maxlength="300" rows="3" placeholder="Jelaskan kondisi atau spesifikasi barang"></textarea></label>
+          <div class="form-row">
+            <label>Harga sewa / hari (ETH)<input id="dailyRate" required type="number" min="0.000000000000000001" step="any" placeholder="0.01"></label>
+            <label>Deposit (ETH)<input id="deposit" required type="number" min="0" step="any" placeholder="0.02"></label>
+          </div>
+          <button class="btn btn-primary full" type="submit">Daftarkan ke blockchain</button>
+        </form>
+      </article>
+
+      <article class="panel">
+        <div class="section-heading compact"><div><p class="eyebrow">AKUN SAYA</p><h2>Riwayat penyewaan</h2></div><span class="panel-icon">↗</span></div>
+        <div id="historyList" class="history-list"><div class="empty-state small">Hubungkan wallet untuk melihat riwayat.</div></div>
+        <div class="subheading">Penyewaan barang milik saya yang masih aktif</div>
+        <div id="ownerRentals" class="history-list"><div class="empty-state small">Data akan muncul jika wallet ini adalah pemilik barang yang sedang disewa.</div></div>
+      </article>
+    </section>
+
+    <section class="section panel">
+      <div class="section-heading compact"><div><p class="eyebrow">INFORMASI KONTRAK</p><h2>Detail koneksi</h2></div></div>
+      <div class="contract-info">
+        <div><span>Alamat kontrak</span><code id="contractAddress">Belum diatur</code></div>
+        <div><span>Jaringan</span><strong>Ethereum Sepolia (11155111)</strong></div>
+        <div><span>Explorer</span><a id="explorerLink" href="https://sepolia.etherscan.io/" target="_blank" rel="noreferrer">Sepolia Etherscan ↗</a></div>
+      </div>
+    </section>
+    <div id="toast" class="toast" role="status"></div>
+  </main>
+
+  <footer>© 2026 RentChain · Prototype Tugas Akhir · Ethereum Sepolia Testnet</footer>
+
+  <dialog id="rentDialog">
+    <form id="rentForm" method="dialog">
+      <button type="button" class="dialog-close" id="closeDialog">×</button>
+      <p class="eyebrow">FORM PENYEWAAN</p>
+      <h2 id="rentItemTitle">Sewa barang</h2>
+      <input type="hidden" id="rentItemId">
+      <label>Durasi sewa (hari)<input id="durationDays" type="number" min="1" max="365" value="1" required></label>
+      <div class="payment-preview" id="paymentPreview">Total pembayaran akan dihitung di sini.</div>
+      <button type="submit" class="btn btn-primary full">Bayar dan sewa</button>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
